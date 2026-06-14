@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>白坤 - 个人简历</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --primary:#1a3a5c;
+  --primary-light:#2c5282;
+  --primary-lighter:#e8eef6;
+  --primary-bg:#f0f4f8;
+  --accent:#1a56db;
+  --accent-light:#dbeafe;
+  --bg:#f7f8fa;
+  --bg-white:#fff;
+  --text:#1a202c;
+  --text-secondary:#4a5568;
+  --text-light:#718096;
+  --border:#e2e8f0;
+  --border-light:#edf2f7;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 14px rgba(0,0,0,.08);
+  --shadow-lg:0 10px 30px rgba(0,0,0,.1);
+  --radius:12px;
+  --radius-sm:8px;
+  --radius-xs:6px;
+  --font:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;
+  --max-width:1100px;
+  --header-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:var(--primary)}
+img{max-width:100%;height:auto}
+
+.icon{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.header{position:sticky;top:0;left:0;right:0;z-index:100;background:var(--primary);height:var(--header-h)}
+.header-inner{max-width:var(--max-width);margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:100%}
+.header-name{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.header-right{display:flex;align-items:center;gap:14px}
+.header-nav{display:flex;align-items:center;gap:2px;list-style:none}
+.header-nav a{padding:6px 14px;border-radius:var(--radius-xs);color:rgba(255,255,255,.75);font-size:14px;font-weight:500;transition:all .2s}
+.header-nav a:hover,.header-nav a.active{color:#fff;background:rgba(255,255,255,.12)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:20px;height:2px;background:#fff;border-radius:2px}
+
+.lang-toggle{display:inline-flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.lang-toggle button{background:none;border:none;color:rgba(255,255,255,.7);font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;cursor:pointer;transition:all .15s;font-family:inherit;letter-spacing:.3px}
+.lang-toggle button.active{background:#fff;color:var(--primary)}
+.lang-toggle button:hover:not(.active){color:#fff}
+
+.print-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--primary);border:none;border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.print-btn .icon{width:14px;height:14px}
+.print-btn:hover{background:var(--accent-light);transform:translateY(-1px)}
+
+/* ===== Scroll progress bar ===== */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#5b8def);z-index:200;transition:width .1s linear}
+
+/* ===== Reveal on scroll ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+.hero{padding:56px 0;background:linear-gradient(135deg,#1a3a5c 0%,#2c5282 60%,#3b6ba5 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;bottom:0;width:45%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23ffffff' fill-opacity='0.03' width='400' height='400'/%3E%3Ccircle cx='300' cy='100' r='120' fill='%23ffffff' fill-opacity='0.04'/%3E%3Ccircle cx='350' cy='300' r='80' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E") no-repeat center;background-size:cover;opacity:.5}
+.hero-inner{max-width:var(--max-width);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center;position:relative;z-index:1}
+.hero-title{font-size:42px;font-weight:900;line-height:1.15;margin-bottom:8px;letter-spacing:-1px}
+.hero-subtitle{font-size:18px;font-weight:400;opacity:.85;margin-bottom:20px}
+.hero-desc{font-size:14.5px;line-height:1.8;opacity:.8;margin-bottom:28px;max-width:520px}
+.hero-btns{display:flex;gap:12px;margin-bottom:0;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;transition:all .2s;border:2px solid transparent;cursor:pointer}
+.btn .icon{width:16px;height:16px}
+.btn-white{background:#fff;color:var(--primary);border-color:#fff}
+.btn-white:hover{background:transparent;color:#fff;border-color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+
+.hero-card{background:rgba(255,255,255,.12);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:28px;text-align:center}
+.hero-avatar{width:120px;height:120px;border-radius:var(--radius-sm);object-fit:cover;border:3px solid rgba(255,255,255,.3);margin:0 auto 20px;background:rgba(255,255,255,.1);display:block}
+.hero-meta{list-style:none;text-align:left}
+.hero-meta li{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13.5px;opacity:.9;border-bottom:1px solid rgba(255,255,255,.1)}
+.hero-meta li:last-child{border-bottom:none}
+.hero-meta-icon{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.85}
+.hero-meta-icon .icon{width:18px;height:18px}
+
+.section{padding:60px 0}
+.section-inner{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+.section-title{font-size:24px;font-weight:800;color:var(--primary);margin-bottom:32px;letter-spacing:-.5px;display:flex;align-items:center;gap:12px}
+.section-title::before{content:'';width:4px;height:28px;background:var(--accent);border-radius:2px;flex-shrink:0}
+.section-divider{border:none;border-top:1px solid var(--border);margin:0}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about-text{font-size:14.5px;color:var(--text-secondary);line-height:1.9}
+.about-text p+p{margin-top:12px}
+.interest-title{font-size:17px;font-weight:700;color:var(--primary);margin-bottom:16px}
+.interest-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.interest-tag{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--primary-lighter);border-radius:var(--radius-sm);font-size:13.5px;font-weight:500;color:var(--primary);transition:all .2s}
+.interest-tag:hover{background:var(--accent-light);transform:translateY(-1px)}
+.interest-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+.interest-icon .icon{width:16px;height:16px}
+
+/* ===== Education ===== */
+.edu-card{background:var(--bg-white);border:1px solid var(--border-light);border-radius:var(--radius);padding:26px 30px;border-left:4px solid var(--accent)}
+.edu-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.edu-badge{width:46px;height:46px;border-radius:var(--radius-sm);background:var(--primary-lighter);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.edu-badge .icon{width:24px;height:24px}
+.edu-titles{flex:1;min-width:200px}
+.edu-school{font-size:17px;font-weight:800;color:var(--text);line-height:1.4}
+.edu-major{font-size:13.5px;color:var(--accent);font-weight:600;margin-top:3px}
+.edu-date{font-size:13px;color:var(--text-light);font-weight:600;white-space:nowrap}
+.edu-highlights{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.edu-stat{flex:1;min-width:150px;background:linear-gradient(135deg,var(--primary-lighter),#fff);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:14px 16px}
+.edu-stat-num{font-size:18px;font-weight:900;color:var(--primary);line-height:1.2}
+.edu-stat-label{font-size:12px;color:var(--text-secondary);font-weight:600;margin-top:2px}
+.edu-courses-title{font-size:13.5px;font-weight:700;color:var(--primary-light);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.edu-courses-title::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.course-grid{display:flex;flex-wrap:wrap;gap:8px}
+.course-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--text-secondary);background:var(--bg);border:1px solid var(--border-light);padding:6px 12px;border-radius:var(--radius-xs)}
+.course-chip .score{font-weight:800;color:var(--accent);font-size:12px}
+
+.proj-list{display:flex;flex-direction:column;gap:20px}
+.proj-card{background:var(--bg-white);border:1px solid var(--border-light);border-radius:var(--radius);padding:24px 28px;transition:all .25s;border-left:4px solid var(--accent)}
+.proj-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.proj-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.proj-badge{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--primary-lighter);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.proj-badge .icon{width:22px;height:22px}
+.proj-titles{flex:1;min-width:0}
+.proj-name{font-size:16px;font-weight:800;color:var(--text);line-height:1.4;margin-bottom:4px}
+.proj-role{font-size:12.5px;color:var(--accent);font-weight:600}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.proj-tag{font-size:11.5px;font-weight:600;color:var(--primary);background:var(--primary-lighter);padding:4px 10px;border-radius:999px}
+.metric{color:var(--accent);font-weight:700}
+
+/* ===== STAR layout ===== */
+.star{display:flex;flex-direction:column;gap:10px}
+.star-row{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
+.star-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.4px;padding:5px 10px;border-radius:var(--radius-xs);white-space:nowrap;justify-content:center}
+.star-tag .icon{width:13px;height:13px;stroke-width:2.2}
+.star-s{background:#e0f2fe;color:#0369a1}
+.star-t{background:#ede9fe;color:#6d28d9}
+.star-a{background:#dcfce7;color:#15803d}
+.star-r{background:#fef3c7;color:#b45309}
+.star-text{font-size:13.5px;color:var(--text-secondary);line-height:1.8;padding-top:2px}
+.star-text strong{color:var(--text);font-weight:700}
+@media(max-width:600px){
+  .star-row{grid-template-columns:1fr;gap:4px}
+  .star-tag{justify-self:start}
+}
+
+.award-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.award-item{display:grid;grid-template-columns:44px 1fr auto;gap:18px;padding:16px 22px;background:var(--bg-white);border:1px solid var(--border-light);border-radius:var(--radius);transition:all .25s;align-items:center}
+.award-item:hover{box-shadow:var(--shadow-md);transform:translateY(-1px);border-color:var(--primary-lighter)}
+.award-medal{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.award-medal .icon{width:22px;height:22px}
+.medal-gold{background:#fef3c7;color:#d97706}
+.medal-silver{background:#f1f5f9;color:#64748b}
+.medal-bronze{background:#fdebd0;color:#b45309}
+.award-content{min-width:0}
+.award-title{font-size:14.5px;font-weight:700;color:var(--text);line-height:1.5}
+.award-meta{font-size:12.5px;color:var(--text-light);margin-top:3px}
+.award-level{font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.level-national{background:#fee2e2;color:#dc2626}
+.level-province{background:#dbeafe;color:#2563eb}
+
+.pub-stats{display:flex;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.stat-badge{flex:1;min-width:140px;background:linear-gradient(135deg,var(--primary-lighter),#fff);border:1px solid var(--border-light);border-radius:var(--radius);padding:20px 16px;text-align:center}
+.stat-num{display:block;font-size:30px;font-weight:900;color:var(--primary);line-height:1;margin-bottom:6px}
+.stat-label{display:block;font-size:11.5px;color:var(--text-secondary);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+
+.contact-section{background:var(--primary);color:#fff;padding:60px 0;position:relative;overflow:hidden}
+.contact-section::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;border:1px dashed rgba(255,255,255,.12)}
+.contact-section::after{content:'';position:absolute;right:40px;bottom:-40px;width:200px;height:200px;border-radius:50%;border:1px dashed rgba(255,255,255,.08)}
+.contact-inner{max-width:var(--max-width);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.contact-title{font-size:28px;font-weight:800;margin-bottom:12px}
+.contact-desc{font-size:14.5px;opacity:.8;margin-bottom:24px}
+.contact-links{display:flex;gap:12px;flex-wrap:wrap}
+.contact-link{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius-sm);font-size:14px;font-weight:600;color:#fff;transition:all .2s}
+.contact-link:hover{background:rgba(255,255,255,.25);color:#fff;transform:translateY(-1px)}
+.contact-link .icon{width:16px;height:16px}
+
+.footer{padding:20px 0;text-align:center;border-top:1px solid var(--border);background:var(--bg-white)}
+.footer-inner{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+.footer p{font-size:12.5px;color:var(--text-light)}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-desc{max-width:100%}
+  .hero-btns{justify-content:center}
+  .hero-card{max-width:360px;margin:0 auto}
+  .hero-meta{text-align:left}
+  .about-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  :root{--header-h:52px}
+  .nav-toggle{display:flex}
+  .header-nav{display:none;position:absolute;top:var(--header-h);left:0;right:0;background:var(--primary);flex-direction:column;padding:12px 24px;border-top:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow)}
+  .header-nav.open{display:flex}
+  .header-nav li{width:100%}
+  .header-nav a{display:block;padding:10px 0}
+  .hero-title{font-size:30px}
+  .hero-subtitle{font-size:16px}
+  .section{padding:48px 0}
+  .section-title{font-size:20px}
+  .interest-grid{grid-template-columns:1fr}
+  .proj-card{padding:20px}
+  .award-item{grid-template-columns:40px 1fr;gap:14px;padding:16px 18px}
+  .award-level{grid-column:2;justify-self:start}
+}
+
+/* ===== Print / PDF export ===== */
+@media print{
+  @page{size:A4;margin:10mm 12mm}
+  :root{--max-width:100%}
+  html,body{background:#fff !important;font-size:10.5px;line-height:1.5}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;box-shadow:none !important}
+  .header,.nav-toggle,.lang-toggle,.print-btn,.hero-btns,.contact-link svg,.section-divider,.scroll-progress{display:none !important}
+  .reveal{opacity:1 !important;transform:none !important}
+  .hero{padding:18px 0;color:#fff;break-inside:avoid}
+  .hero-inner{grid-template-columns:1fr 200px;gap:20px;padding:0 4px}
+  .hero-title{font-size:24px;margin-bottom:4px}
+  .hero-subtitle{font-size:12px;margin-bottom:8px}
+  .hero-desc{font-size:10.5px;margin-bottom:0;line-height:1.5}
+  .hero-card{padding:12px}
+  .hero-avatar{width:64px;height:64px;font-size:20px;margin-bottom:10px}
+  .hero-meta li{padding:4px 0;font-size:10px}
+  .section{padding:14px 0;break-inside:avoid}
+  .section-inner{padding:0 4px}
+  .section-title{font-size:15px;margin-bottom:12px}
+  .about-grid{gap:20px}
+  .about-text{font-size:10px;line-height:1.55}
+  .interest-grid{gap:6px}
+  .interest-tag{padding:6px 10px;font-size:10px}
+  .edu-card{padding:14px 18px;break-inside:avoid;border:1px solid var(--border-light);border-left:3px solid var(--accent)}
+  .edu-head{margin-bottom:12px;gap:12px}
+  .edu-badge{width:34px;height:34px}
+  .edu-school{font-size:13px}
+  .edu-major{font-size:10.5px}
+  .edu-date{font-size:10px}
+  .edu-highlights{gap:8px;margin-bottom:12px}
+  .edu-stat{padding:8px 12px;min-width:120px}
+  .edu-stat-num{font-size:12.5px}
+  .edu-stat-label{font-size:9.5px}
+  .edu-courses-title{font-size:11px;margin-bottom:8px}
+  .course-grid{gap:5px}
+  .course-chip{font-size:9.5px;padding:3px 8px}
+  .proj-list{gap:10px}
+  .proj-card{padding:12px 16px;break-inside:avoid;border:1px solid var(--border-light);border-left:3px solid var(--accent)}
+  .proj-head{margin-bottom:8px;gap:10px}
+  .proj-badge{width:30px;height:30px}
+  .proj-name{font-size:12.5px}
+  .proj-role{font-size:10px}
+  .proj-tags{margin-bottom:8px;gap:4px}
+  .proj-tag{font-size:9px;padding:2px 7px}
+  .star{gap:5px}
+  .star-row{grid-template-columns:70px 1fr;gap:10px}
+  .star-tag{font-size:9px;padding:3px 7px}
+  .star-text{font-size:10px;line-height:1.5}
+  .pub-stats{gap:10px;margin-bottom:14px}
+  .stat-badge{padding:10px;break-inside:avoid}
+  .stat-num{font-size:20px}
+  .award-list{gap:7px}
+  .award-item{padding:8px 14px;break-inside:avoid;border:1px solid var(--border-light)}
+  .award-medal{width:30px;height:30px}
+  .award-title{font-size:10.5px}
+  .award-meta{font-size:9px}
+  .award-level{font-size:9px;padding:3px 9px}
+  .contact-section{padding:18px 0;break-inside:avoid}
+  .contact-title{font-size:16px;margin-bottom:6px}
+  .contact-desc{font-size:10px;margin-bottom:10px}
+  .contact-link{padding:7px 14px;font-size:10.5px}
+  .footer{padding:10px 0}
+  .footer p{font-size:9px}
+  a{color:inherit !important}
+}
+  </style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M2 22h20M3 22V10l9-6 9 6v12M6 22V13m4 9V13m4 9V13m4 9V13M9 7h6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17"/><path d="M5 13.18v4L12 21l7-3.82v-4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.36 1.86.7 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.27a2 2 0 0 1 2.11-.45c.88.34 1.8.57 2.74.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3z"/><path d="M9 7v13M15 4v13"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+  </defs>
+</svg>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="header-name" data-zh="白坤" data-en="Bai Kun">白坤</a>
+    <div class="header-right">
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" data-lang="zh" class="active">中</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a href="resume.html" class="print-btn"><svg class="icon"><use href="#i-download"/></svg> <span data-zh="一页简历" data-en="One-Page CV">一页简历</span></a>
+      <nav>
+        <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <ul class="header-nav">
+          <li><a href="#about" data-zh="关于我" data-en="About">关于我</a></li>
+          <li><a href="#education" data-zh="教育经历" data-en="Education">教育经历</a></li>
+          <li><a href="#projects" data-zh="项目经历" data-en="Projects">项目经历</a></li>
+          <li><a href="#awards" data-zh="获奖经历" data-en="Awards">获奖经历</a></li>
+          <li><a href="#contact" data-zh="联系我" data-en="Contact">联系我</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1 class="hero-title" data-zh="白坤" data-en="Bai Kun">白坤</h1>
+      <p class="hero-subtitle" data-zh="计算机科学与技术 · 推免研究生申请" data-en="Computer Science · Graduate (Recommended Admission) Applicant">计算机科学与技术 · 推免研究生申请</p>
+      <p class="hero-desc" data-zh="本科专业前 10%，预计推免排名前 3。研究兴趣聚焦计算机视觉、生成模型与多模态大模型，已具备从论文阅读、算法设计到实验验证的完整科研训练，并通过多个项目积累了扎实的工程落地能力。" data-en="Top 10% in major, projected recommendation rank top 3. Research interests in computer vision, generative models, and multimodal LLMs, with complete research training from paper reading and algorithm design to experimental validation, plus solid engineering practice across multiple projects.">本科专业前 10%，预计推免排名前 3。研究兴趣聚焦计算机视觉、生成模型与多模态大模型，已具备从论文阅读、算法设计到实验验证的完整科研训练，并通过多个项目积累了扎实的工程落地能力。</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-white"><svg class="icon"><use href="#i-layers"/></svg> <span data-zh="查看项目" data-en="View Projects">查看项目</span></a>
+        <a href="resume.html" class="btn btn-ghost"><svg class="icon"><use href="#i-download"/></svg> <span data-zh="一页简历" data-en="One-Page CV">一页简历</span></a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="avatar.png" alt="白坤" class="hero-avatar">
+      <ul class="hero-meta">
+        <li><span class="hero-meta-icon"><svg class="icon"><use href="#i-user"/></svg></span> <span data-zh="男 · 20 岁" data-en="Male · Age 20">男 · 20 岁</span></li>
+        <li><span class="hero-meta-icon"><svg class="icon"><use href="#i-flag"/></svg></span> <span data-zh="中共预备党员" data-en="Probationary CPC Member">中共预备党员</span></li>
+        <li><span class="hero-meta-icon"><svg class="icon"><use href="#i-phone"/></svg></span> <span>188-3490-0861</span></li>
+        <li><span class="hero-meta-icon"><svg class="icon"><use href="#i-mail"/></svg></span> <span>bk@stu.sxufe.edu.cn</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="about" class="section">
+  <div class="section-inner">
+    <h2 class="section-title" data-zh="关于我" data-en="About Me">关于我</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-zh="计算机科学与技术专业本科生，科研与工程并重。在科研方面，我已完成从文献调研、问题建模、算法创新到实验验证的完整训练：设计了融合物理先验与频域分析的目标检测网络（PFENet），独立复现并改进了 DCGAN 生成模型，并参与多模态大模型的知识图谱构建与高效微调。" data-en="A Computer Science undergraduate balancing research and engineering. In research, I have completed full training from literature review, problem modeling, and algorithm innovation to experimental validation: designed a detection network fusing physical priors and frequency-domain analysis (PFENet), independently reproduced and improved a DCGAN, and worked on knowledge graph construction and efficient fine-tuning of multimodal LLMs.">计算机科学与技术专业本科生，科研与工程并重。在科研方面，我已完成从文献调研、问题建模、算法创新到实验验证的完整训练：设计了融合物理先验与频域分析的目标检测网络（PFENet），独立复现并改进了 DCGAN 生成模型，并参与多模态大模型的知识图谱构建与高效微调。</p>
+        <p data-zh="在工程方面，我主导过企业级系统的核心模块开发，具备较强的代码实现与团队协作能力。希望在研究生阶段深入计算机视觉与多模态学习方向，参与高水平科研工作。" data-en="In engineering, I have led core modules of enterprise-level systems, with strong implementation and teamwork skills. I hope to pursue computer vision and multimodal learning in graduate study and contribute to high-quality research.">在工程方面，我主导过企业级系统的核心模块开发，具备较强的代码实现与团队协作能力。希望在研究生阶段深入计算机视觉与多模态学习方向，参与高水平科研工作。</p>
+      </div>
+      <div>
+        <h3 class="interest-title" data-zh="研究兴趣与技能" data-en="Research Interests & Skills">研究兴趣与技能</h3>
+        <div class="interest-grid">
+          <div class="interest-tag"><span class="interest-icon"><svg class="icon"><use href="#i-eye"/></svg></span> <span data-zh="目标检测" data-en="Object Detection">目标检测</span></div>
+          <div class="interest-tag"><span class="interest-icon"><svg class="icon"><use href="#i-image"/></svg></span> <span data-zh="生成模型 GAN" data-en="Generative Models">生成模型 GAN</span></div>
+          <div class="interest-tag"><span class="interest-icon"><svg class="icon"><use href="#i-cpu"/></svg></span> <span data-zh="多模态大模型" data-en="Multimodal LLM">多模态大模型</span></div>
+          <div class="interest-tag"><span class="interest-icon"><svg class="icon"><use href="#i-bolt"/></svg></span> <span data-zh="PyTorch" data-en="PyTorch">PyTorch</span></div>
+          <div class="interest-tag"><span class="interest-icon"><svg class="icon"><use href="#i-layers"/></svg></span> <span data-zh="后端 / 系统架构" data-en="Backend & Architecture">后端 / 系统架构</span></div>
+          <div class="interest-tag"><span class="interest-icon"><svg class="icon"><use href="#i-globe"/></svg></span> <span data-zh="知识图谱 RAG" data-en="Knowledge Graph & RAG">知识图谱 RAG</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="education" class="section">
+  <div class="section-inner">
+    <h2 class="section-title" data-zh="教育经历" data-en="Education">教育经历</h2>
+    <div class="edu-card">
+      <div class="edu-head">
+        <div class="edu-badge"><svg class="icon"><use href="#i-cap"/></svg></div>
+        <div class="edu-titles">
+          <div class="edu-school" data-zh="山西财经大学" data-en="Shanxi University of Finance and Economics">山西财经大学</div>
+          <div class="edu-major" data-zh="计算机科学与技术 · 本科" data-en="Computer Science & Technology · B.Eng">计算机科学与技术 · 本科</div>
+        </div>
+        <div class="edu-date">2023.09 – 2027.06</div>
+      </div>
+      <div class="edu-highlights">
+        <div class="edu-stat">
+          <div class="edu-stat-num">GPA 3.43 / 4</div>
+          <div class="edu-stat-label" data-zh="专业前 10%" data-en="Top 10% in major">专业前 10%</div>
+        </div>
+        <div class="edu-stat">
+          <div class="edu-stat-num" data-zh="推免排名 3 / 150" data-en="Rank 3 / 150">推免排名 3 / 150</div>
+          <div class="edu-stat-label" data-zh="预计保研排名" data-en="Projected ranking">预计保研排名</div>
+        </div>
+      </div>
+      <div class="edu-courses-title" data-zh="主修课程" data-en="Core Courses">主修课程</div>
+      <div class="course-grid">
+        <span class="course-chip"><span data-zh="高等数学" data-en="Calculus">高等数学</span> <span class="score">100</span></span>
+        <span class="course-chip"><span data-zh="概率论与数理统计" data-en="Probability & Statistics">概率论与数理统计</span> <span class="score">100</span></span>
+        <span class="course-chip"><span data-zh="离散数学" data-en="Discrete Math">离散数学</span> <span class="score">95</span></span>
+        <span class="course-chip"><span data-zh="数据结构" data-en="Data Structures">数据结构</span> <span class="score">92</span></span>
+        <span class="course-chip"><span data-zh="数字电路与逻辑" data-en="Digital Logic">数字电路与逻辑</span> <span class="score">93</span></span>
+        <span class="course-chip"><span data-zh="Web 系统开发" data-en="Web Development">Web 系统开发</span> <span class="score">92</span></span>
+        <span class="course-chip"><span data-zh="人工智能" data-en="Artificial Intelligence">人工智能</span></span>
+        <span class="course-chip"><span data-zh="软件工程（英）" data-en="Software Engineering (EN)">软件工程（英）</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="projects" class="section">
+  <div class="section-inner">
+    <h2 class="section-title" data-zh="项目经历" data-en="Project Experience">项目经历</h2>
+    <div class="proj-list">
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-badge"><svg class="icon"><use href="#i-eye"/></svg></div>
+          <div class="proj-titles">
+            <div class="proj-name">PFENet：雾霾场景目标检测的物理引导频域增强 YOLO</div>
+            <div class="proj-role">核心算法设计 · 实验评估</div>
+          </div>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">PyTorch</span>
+          <span class="proj-tag">YOLOv8</span>
+          <span class="proj-tag">大气散射模型</span>
+          <span class="proj-tag">FFT 频域</span>
+        </div>
+        <div class="star">
+          <div class="star-row"><span class="star-tag star-s"><svg class="icon"><use href="#i-eye"/></svg>S 背景</span><span class="star-text">雾霾使图像能量衰减、边缘模糊，主流检测器恶劣天气下漏检严重。</span></div>
+          <div class="star-row"><span class="star-tag star-t"><svg class="icon"><use href="#i-target"/></svg>T 目标</span><span class="star-text">设计端到端、免去雾预处理的雾霾场景检测网络。</span></div>
+          <div class="star-row"><span class="star-tag star-a"><svg class="icon"><use href="#i-cog"/></svg>A 行动</span><span class="star-text">提出双域增强架构：<strong>PG-VEM</strong> 用大气散射模型与暗通道先验补偿能量衰减，<strong>FD-EPM</strong> 用 FFT 高通滤波增强高频轮廓。</span></div>
+          <div class="star-row"><span class="star-tag star-r"><svg class="icon"><use href="#i-chart"/></svg>R 成果</span><span class="star-text">跨域 mAP50 提升 <span class="metric">5.61%</span>，小目标与遮挡场景召回率显著领先。</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-badge"><svg class="icon"><use href="#i-building"/></svg></div>
+          <div class="proj-titles">
+            <div class="proj-name">山西旅游（企业差旅管理）系统</div>
+            <div class="proj-role">核心业务模块主导开发</div>
+          </div>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">RESTful API</span>
+          <span class="proj-tag">RabbitMQ / Kafka</span>
+          <span class="proj-tag">审批流引擎</span>
+          <span class="proj-tag">数据可视化</span>
+        </div>
+        <div class="star">
+          <div class="star-row"><span class="star-tag star-s"><svg class="icon"><use href="#i-eye"/></svg>S 背景</span><span class="star-text">集团差旅流程分散、多系统数据割裂，超标与合规风险难管控。</span></div>
+          <div class="star-row"><span class="star-tag star-t"><svg class="icon"><use href="#i-target"/></svg>T 目标</span><span class="star-text">构建覆盖申请、预订、报销、结算的全链路差旅闭环。</span></div>
+          <div class="star-row"><span class="star-tag star-a"><svg class="icon"><use href="#i-cog"/></svg>A 行动</span><span class="star-text">主导核心模块开发，内置差旅标准引擎实现超标拦截；对接携程、同程等 TMC 与内部 HR/ERP，基于 API 与消息队列实时同步订单账单。</span></div>
+          <div class="star-row"><span class="star-tag star-r"><svg class="icon"><use href="#i-chart"/></svg>R 成果</span><span class="star-text">日均处理订单超 <span class="metric">5000</span> 条，并为管理层提供降本增效决策看板。</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-badge"><svg class="icon"><use href="#i-image"/></svg></div>
+          <div class="proj-titles">
+            <div class="proj-name">阿里 GAN 项目 · DCGAN 图像生成</div>
+            <div class="proj-role">独立完成模型架构与训练</div>
+          </div>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">PyTorch</span>
+          <span class="proj-tag">DCGAN</span>
+          <span class="proj-tag">Adam</span>
+          <span class="proj-tag">BCELoss</span>
+        </div>
+        <div class="star">
+          <div class="star-row"><span class="star-tag star-s"><svg class="icon"><use href="#i-eye"/></svg>S 背景</span><span class="star-text">需基于自定义数据集从零搭建可生成逼真图像的生成对抗网络。</span></div>
+          <div class="star-row"><span class="star-tag star-t"><svg class="icon"><use href="#i-target"/></svg>T 目标</span><span class="star-text">独立完成 DCGAN 架构、数据管道与稳定的对抗训练。</span></div>
+          <div class="star-row"><span class="star-tag star-a"><svg class="icon"><use href="#i-cog"/></svg>A 行动</span><span class="star-text">用转置卷积与批归一化实现 100 维噪声到 64×64 RGB 映射；构建 DataLoader 预处理管道；配置 Adam（lr=1e-4）与 BCELoss 并搭建训练监控。</span></div>
+          <div class="star-row"><span class="star-tag star-r"><svg class="icon"><use href="#i-chart"/></svg>R 成果</span><span class="star-text">训练稳定收敛，每 <span class="metric">50</span> 个 epoch 自动保存快照，图像质量持续提升。</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-badge"><svg class="icon"><use href="#i-cpu"/></svg></div>
+          <div class="proj-titles">
+            <div class="proj-name">多模态文旅服务平台（计算机设计大赛 · 大数据实践赛）</div>
+            <div class="proj-role">Graph RAG 与知识图谱架构</div>
+          </div>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Graph RAG</span>
+          <span class="proj-tag">知识图谱</span>
+          <span class="proj-tag">QA-LoRA</span>
+          <span class="proj-tag">InternLM-XComposer2</span>
+        </div>
+        <div class="star">
+          <div class="star-row"><span class="star-tag star-s"><svg class="icon"><use href="#i-eye"/></svg>S 背景</span><span class="star-text">旅游推荐信息噪声大、实时性差，大模型存在幻觉问题。</span></div>
+          <div class="star-row"><span class="star-tag star-t"><svg class="icon"><use href="#i-target"/></svg>T 目标</span><span class="star-text">打造可信、实时的多模态文旅推荐核心架构。</span></div>
+          <div class="star-row"><span class="star-tag star-a"><svg class="icon"><use href="#i-cog"/></svg>A 行动</span><span class="star-text">参与 Graph RAG 与知识图谱架构设计，构建大理文旅知识图谱，用 QA-LoRA 微调 InternLM-XComposer2 多模态大模型。</span></div>
+          <div class="star-row"><span class="star-tag star-r"><svg class="icon"><use href="#i-chart"/></svg>R 成果</span><span class="star-text">有效缓解幻觉、提升推荐准确性，项目获计算机设计大赛省级二等奖。</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-badge"><svg class="icon"><use href="#i-star"/></svg></div>
+          <div class="proj-titles">
+            <div class="proj-name">红色文旅服务项目（"挑战杯"创业计划竞赛）</div>
+            <div class="proj-role">产品创新与设计</div>
+          </div>
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">产品设计</span>
+          <span class="proj-tag">AR / VR</span>
+          <span class="proj-tag">AIGC</span>
+        </div>
+        <div class="star">
+          <div class="star-row"><span class="star-tag star-s"><svg class="icon"><use href="#i-eye"/></svg>S 背景</span><span class="star-text">传统红色文旅以"被动听讲"为主，对年轻群体吸引力不足。</span></div>
+          <div class="star-row"><span class="star-tag star-t"><svg class="icon"><use href="#i-target"/></svg>T 目标</span><span class="star-text">设计沉浸式、可落地的红色文旅产品与线路。</span></div>
+          <div class="star-row"><span class="star-tag star-a"><svg class="icon"><use href="#i-cog"/></svg>A 行动</span><span class="star-text">推出原创红色剧本杀《晋绥风云》，规划"红+绿""红+古"复合线路，用 AR/VR 与 AIGC 开发"晋绥红色护照"会员体系及数字展馆。</span></div>
+          <div class="star-row"><span class="star-tag star-r"><svg class="icon"><use href="#i-chart"/></svg>R 成果</span><span class="star-text">打造两大子品牌 IP，项目获"挑战杯"省级三等奖。</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section id="awards" class="section">
+  <div class="section-inner">
+    <h2 class="section-title" data-zh="获奖经历" data-en="Awards & Honors">获奖经历</h2>
+
+    <div class="pub-stats">
+      <div class="stat-badge"><span class="stat-num">2</span><span class="stat-label" data-zh="国家级" data-en="National">国家级</span></div>
+      <div class="stat-badge"><span class="stat-num">5</span><span class="stat-label" data-zh="省级" data-en="Provincial">省级</span></div>
+      <div class="stat-badge"><span class="stat-num">7</span><span class="stat-label" data-zh="累计奖项" data-en="Total">累计奖项</span></div>
+    </div>
+
+    <ol class="award-list">
+      <li class="award-item">
+        <div class="award-medal medal-gold"><svg class="icon"><use href="#i-trophy"/></svg></div>
+        <div class="award-content">
+          <div class="award-title">第19届中国大学生计算机设计大赛 国家奖（进入国决）</div>
+          <div class="award-meta">管理信息系统赛道</div>
+        </div>
+        <span class="award-level level-national" data-zh="国家级" data-en="National">国家级</span>
+      </li>
+      <li class="award-item">
+        <div class="award-medal medal-gold"><svg class="icon"><use href="#i-trophy"/></svg></div>
+        <div class="award-content">
+          <div class="award-title">第17届蓝桥杯全国软件和信息技术大赛 全国二等奖</div>
+          <div class="award-meta">全国总决赛</div>
+        </div>
+        <span class="award-level level-national" data-zh="国家级" data-en="National">国家级</span>
+      </li>
+      <li class="award-item">
+        <div class="award-medal medal-silver"><svg class="icon"><use href="#i-award"/></svg></div>
+        <div class="award-content">
+          <div class="award-title">第19届中国大学生计算机设计大赛 省级二等奖</div>
+          <div class="award-meta">大数据实践赛赛道</div>
+        </div>
+        <span class="award-level level-province" data-zh="省级" data-en="Provincial">省级</span>
+      </li>
+      <li class="award-item">
+        <div class="award-medal medal-bronze"><svg class="icon"><use href="#i-award"/></svg></div>
+        <div class="award-content">
+          <div class="award-title">第18届中国大学生计算机设计大赛 省级三等奖</div>
+        </div>
+        <span class="award-level level-province" data-zh="省级" data-en="Provincial">省级</span>
+      </li>
+      <li class="award-item">
+        <div class="award-medal medal-bronze"><svg class="icon"><use href="#i-award"/></svg></div>
+        <div class="award-content">
+          <div class="award-title">2026年"挑战杯"中国大学生创业计划竞赛 拟授省级三等奖</div>
+          <div class="award-meta">红色文旅服务项目</div>
+        </div>
+        <span class="award-level level-province" data-zh="省级" data-en="Provincial">省级</span>
+      </li>
+      <li class="award-item">
+        <div class="award-medal medal-bronze"><svg class="icon"><use href="#i-award"/></svg></div>
+        <div class="award-content">
+          <div class="award-title">第16届全国大学生数学竞赛（非数学类）省级三等奖</div>
+        </div>
+        <span class="award-level level-province" data-zh="省级" data-en="Provincial">省级</span>
+      </li>
+      <li class="award-item">
+        <div class="award-medal medal-bronze"><svg class="icon"><use href="#i-award"/></svg></div>
+        <div class="award-content">
+          <div class="award-title">2024年全国大学生数学建模竞赛 省级三等奖</div>
+        </div>
+        <span class="award-level level-province" data-zh="省级" data-en="Provincial">省级</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <h2 class="contact-title" data-zh="联系我" data-en="Contact Me">联系我</h2>
+    <p class="contact-desc" data-zh="诚挚期待能加入贵校课题组，欢迎各位老师就推免、科研方向与我联系。" data-en="I sincerely hope to join your research group. Professors are welcome to reach out regarding graduate admission and research.">诚挚期待能加入贵校课题组，欢迎各位老师就推免、科研方向与我联系。</p>
+    <div class="contact-links">
+      <a href="mailto:bk@stu.sxufe.edu.cn" class="contact-link"><svg class="icon"><use href="#i-mail"/></svg> <span>bk@stu.sxufe.edu.cn</span></a>
+      <a href="tel:+8618834900861" class="contact-link"><svg class="icon"><use href="#i-phone"/></svg> <span>188-3490-0861</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p data-zh="© 2026 白坤 · 个人简历" data-en="© 2026 Bai Kun · Personal Resume">© 2026 白坤 · 个人简历</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var STORAGE_KEY='resume-lang';
+  var langButtons=document.querySelectorAll('.lang-toggle button');
+  var translatable=document.querySelectorAll('[data-zh][data-en], [data-en]');
+  function applyLang(lang){
+    document.documentElement.setAttribute('data-lang',lang);
+    document.documentElement.setAttribute('lang',lang==='zh'?'zh-CN':'en');
+    document.title=lang==='zh'?'白坤 - 个人简历':'Bai Kun - Resume';
+    translatable.forEach(function(el){
+      var val=el.getAttribute('data-'+lang);
+      if(val!==null && val!=='') el.textContent=val;
+    });
+    langButtons.forEach(function(b){
+      b.classList.toggle('active',b.getAttribute('data-lang')===lang);
+    });
+    try{localStorage.setItem(STORAGE_KEY,lang);}catch(e){}
+  }
+  langButtons.forEach(function(b){
+    b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'));});
+  });
+  var saved=null;
+  try{saved=localStorage.getItem(STORAGE_KEY);}catch(e){}
+  applyLang(saved==='zh'||saved==='en'?saved:'zh');
+
+  var navToggle=document.querySelector('.nav-toggle');
+  var navLinks=document.querySelector('.header-nav');
+  navToggle.addEventListener('click',function(){navLinks.classList.toggle('open');});
+  navLinks.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click',function(){navLinks.classList.remove('open');});
+  });
+
+  var sections=document.querySelectorAll('section[id]');
+  var navItems=document.querySelectorAll('.header-nav a[href^="#"]');
+  function onScroll(){
+    var scrollPos=window.scrollY+80;
+    sections.forEach(function(section){
+      var top=section.offsetTop;var h=section.offsetHeight;var id=section.getAttribute('id');
+      if(scrollPos>=top&&scrollPos<top+h){
+        navItems.forEach(function(a){
+          a.classList.remove('active');
+          if(a.getAttribute('href')==='#'+id) a.classList.add('active');
+        });
+      }
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // ----- Scroll progress bar -----
+  var progress=document.getElementById('scrollProgress');
+  function updateProgress(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var pct=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    progress.style.width=pct+'%';
+  }
+  window.addEventListener('scroll',updateProgress,{passive:true});
+  updateProgress();
+
+  // ----- Reveal on scroll -----
+  var revealEls=document.querySelectorAll('.section-title, .about-grid, .edu-card, .proj-card, .award-item, .pub-stats, .contact-inner');
+  revealEls.forEach(function(el){el.classList.add('reveal');});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){io.observe(el);});
+  }else{
+    revealEls.forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
